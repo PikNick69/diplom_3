@@ -34,7 +34,7 @@ class ConstructorLocators:
     ORDER_NUMBER = (By.XPATH, "//h2[contains(@class, 'Modal_modal__title')]")
 
 class IngredientModalLocators:
-    MODAL = (By.XPATH, "//h2[contains(text(), 'Детали ингредиента')]/ancestor::div[contains(@class, 'Modal_modal__')]")
+    MODAL = (By.XPATH, "//div[contains(@class, 'Modal_modal__container')]")
     CLOSE_BTN = (By.XPATH, "//h2[contains(text(), 'Детали ингредиента')]/ancestor::div[contains(@class, 'Modal_modal__')]//button")
     INGREDIENT_NAME = (By.XPATH, "//div[contains(@class, 'Modal_modal__')]//p[contains(@class, 'text_type_main-medium')]")
 
@@ -47,10 +47,10 @@ class OrderFeedLocators:
     TODAY_COUNTER = (By.XPATH, "//p[contains(text(), 'Выполнено за сегодня')]/following-sibling::p[contains(@class, 'OrderFeed_number')]")
 
     # Список заказов в работе
-    ORDERS_IN_WORK_LIST = (By.XPATH, "//*[@id='root']/div/main/div/div/div/div[1]/ul[2]")
+    ORDERS_IN_WORK_LIST = (By.XPATH, "//p[contains(text(), 'В работе:')]")
 
     # Отдельные номера заказов в работе
-    ORDERS_IN_WORK = (By.XPATH, "//*[@id='root']/div/main/div/div/div/div[1]/ul[2]/li")
+    ORDERS_IN_WORK = (By.XPATH, "//p[contains(text(), 'В работе:')]/following-sibling::ul//li")
 
 
 class LoginLocators:
@@ -59,6 +59,23 @@ class LoginLocators:
     LOGIN_BTN = (By.XPATH, "//button[text()='Войти']")
 
 class OrderModalLocators:
-    MODAL = (By.XPATH, "//*[@id='root']/div/section[2]/div[1]/div")
-    ORDER_NUMBER = (By.XPATH, "//*[@id='root']/div/section/div[1]/div/h2")
-    CLOSE_BTN = (By.XPATH, "//*[@id='root']/div/section/div[1]/button")
+    MODAL = (By.XPATH, "//div[contains(@class, 'Modal_modal__container')]")
+    ORDER_NUMBER = (By.XPATH, "//div[contains(@class, 'Modal_modal__container')]//h2[contains(@class, 'Modal_modal__title')]")
+    CLOSE_BTN = (By.XPATH, "//button[contains(@class, 'Modal_modal__close')]")
+
+class AuthPageLocators:
+    """Локаторы для страниц авторизации и регистрации"""
+    
+    # Страница регистрации
+    REGISTER_NAME_INPUT = (By.XPATH, "//label[text()='Имя']/following-sibling::input")
+    REGISTER_EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
+    REGISTER_PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input")
+    REGISTER_BTN = (By.XPATH, "//button[text()='Зарегистрироваться']")
+    
+    # Страница логина
+    LOGIN_EMAIL_INPUT = (By.XPATH, "//label[text()='Email']/following-sibling::input")
+    LOGIN_PASSWORD_INPUT = (By.XPATH, "//label[text()='Пароль']/following-sibling::input")
+    LOGIN_BTN = (By.XPATH, "//button[text()='Войти']")
+    
+    # Страница аккаунта
+    ACCOUNT_LOGOUT_BTN = (By.XPATH, "//button[text()='Выход']")

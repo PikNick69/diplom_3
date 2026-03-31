@@ -10,18 +10,13 @@ class OrderFeedPage(BasePage):
 
     @allure.step("Получить количество заказов за всё время")
     def get_all_time_count(self):
-        # Ждём, пока элемент счётчика появится и станет видимым
-        element = self.wait.until(
-            EC.visibility_of_element_located(OrderFeedLocators.ALL_TIME_COUNTER)
-        )
-        return int(element.text)
+        text = self.get_text(OrderFeedLocators.ALL_TIME_COUNTER)
+        return int(text)
     
     @allure.step("Получить количество заказов за сегодня")
     def get_today_count(self):
-        element = self.wait.until(
-            EC.visibility_of_element_located(OrderFeedLocators.TODAY_COUNTER)
-        )
-        return int(element.text)
+        text = self.get_text(OrderFeedLocators.TODAY_COUNTER)
+        return int(text)
 
         
     @allure.step("Ожидать увеличения счётчика 'Выполнено за всё время'")
@@ -50,8 +45,7 @@ class OrderFeedPage(BasePage):
                 if digits:
                     numbers.append(digits[0])
             return numbers
-        except Exception as e:
-            print(f"Ошибка при получении заказов в работе: {e}")
+        except:
             return []
 
     @allure.step("Ожидать появления номера заказа в разделе 'В работе'")

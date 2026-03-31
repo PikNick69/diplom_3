@@ -12,13 +12,13 @@ class TestConstructor:
         constructor = ConstructorPage(driver)
         constructor.click_order_feed()
         constructor.click_constructor()
-        assert "stellarburgers" in driver.current_url
+        assert constructor.is_on_main_page()
 
     @allure.title("Переход по клику на 'Лента заказов'")
     def test_order_feed_navigation(self, driver):
         constructor = ConstructorPage(driver)
         constructor.click_order_feed()
-        assert "feed" in driver.current_url
+        assert constructor.is_on_feed_page()
 
     @allure.title("Клик на ингредиент открывает всплывающее окно с деталями")
     def test_ingredient_modal_appears(self, driver):
@@ -27,7 +27,7 @@ class TestConstructor:
 
         constructor.click_fluorescent_bun()
 
-        assert modal.is_visible() is True
+        assert modal.is_modal_visible()
 
     @allure.title("Всплывающее окно закрывается кликом по крестику")
     def test_close_ingredient_modal(self, driver):
@@ -35,7 +35,8 @@ class TestConstructor:
         modal = IngredientModal(driver)
 
         constructor.click_fluorescent_bun()
-        assert modal.is_visible() is True
+        modal.close()
+        assert modal.is_modal_closed()
 
 
     @allure.title("При добавлении ингредиента в заказ счётчик этого ингредиента увеличивается")

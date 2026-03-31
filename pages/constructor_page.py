@@ -2,6 +2,7 @@ import allure
 from selenium.webdriver.support import expected_conditions as EC
 from pages.base_page import BasePage
 from locators.locators import ConstructorLocators, IngredientModalLocators, OrderModalLocators
+from urls import CONSTRUCTOR_URL, FEED_URL
 
 
 class ConstructorPage(BasePage):
@@ -66,7 +67,7 @@ class ConstructorPage(BasePage):
     @allure.step("Получить значение счётчика")
     def get_counter_value(self):
         try:
-            counters = self.driver.find_elements(*ConstructorLocators.COUNTER_NUMBER)
+            counters = self.find_elements(ConstructorLocators.COUNTER_NUMBER)
             if counters:
                 return int(counters[0].text)
             return 0
@@ -80,6 +81,13 @@ class ConstructorPage(BasePage):
         self.wait.until(
             EC.presence_of_element_located(OrderModalLocators.CLOSE_BTN)
         )
+    @allure.step("Проверка нахождения на главной странице")
+    def is_on_main_page(self):
+        return self.get_current_url() == CONSTRUCTOR_URL
+    
+    @allure.step("Проверка нахождения в ленте заказов")
+    def is_on_feed_page(self):
+        return self.get_current_url() == FEED_URL
 
 
     @allure.step("Создать заказ и получить номер")
@@ -92,9 +100,9 @@ class ConstructorPage(BasePage):
             lambda driver: number_element.text != "9999" and number_element.text.isdigit()
         )
         order_number = number_element.text
-        print(f"Получен номер заказа: {order_number}")
         close_btn = self.wait.until(
         EC.element_to_be_clickable(OrderModalLocators.CLOSE_BTN)
     )
-        self.driver.execute_script("arguments[0].click();", close_btn)
+        self.click(close_btn)
         return order_number
+    
